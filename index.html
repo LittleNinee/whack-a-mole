@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            color: #333;
+        }
+
+        /* Score styling */
+        #score-h1 {
+            font-size: clamp(24px, 5vw, 48px);
+            margin-bottom: 20px;
+            user-select: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        #score {
+            font-weight: bold;
+            color: #e91e63;
+        }
+
+        /* SVG game board */
+        .game-board {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            border: 2px solid #555;
+            border-radius: 12px;
+            background: #222;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Ellipses styling (targets) */
+        ellipse {
+            transition: transform 0.2s, fill 0.2s;
+        }
+
+        /* Mole styling */
+        #mole {
+            cursor: pointer;
+            transition: transform 0.2s, fill 0.2s;
+        }
+
+        /* Responsive for small screens */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            #score-h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1 id="score-h1">Your score: <span tabindex="-1" id="score">0</span></h1>
+    <svg viewBox="0 0 1920 1080" class="game-board" xmlns="http://www.w3.org/2000/svg">
+        <ellipse id="ellipszis1" cx="960" cy="500" rx="75" ry="50" stroke="gray" stroke-width="4" fill="black" />
+        <ellipse id="ellipszis2" cx="1160" cy="500" rx="75" ry="50" stroke="gray" stroke-width="4" fill="black" />
+        <ellipse id="ellipszis3" cx="1360" cy="500" rx="75" ry="50" stroke="gray" stroke-width="4" fill="black" />
+        <ellipse id="ellipszis4" cx="960" cy="650" rx="75" ry="50" stroke="gray" stroke-width="4" fill="black" />
+        <ellipse id="ellipszis5" cx="1160" cy="650" rx="75" ry="50" stroke="gray" stroke-width="4" fill="black" />
+        <ellipse id="ellipszis6" cx="1360" cy="650" rx="75" ry="50" stroke="gray" stroke-width="4" fill="black" />
+        <ellipse id="ellipszis7" cx="960" cy="350" rx="75" ry="50" stroke="gray" stroke-width="4" fill="black" />
+        <ellipse id="ellipszis8" cx="1160" cy="350" rx="75" ry="50" stroke="gray" stroke-width="4" fill="black" />
+        <ellipse id="ellipszis9" cx="1360" cy="350" rx="75" ry="50" stroke="gray" stroke-width="4" fill="black" />
+        <circle onclick="whackMole()" id="mole" cx="50" cy="50" r="40" stroke="green" stroke-width="4" fill="blue" />
+    </svg>
+    <script>
+        let score = 0
+        let x = 0;
+        let mole = document.getElementById("mole");
+        setInterval(moveMoleRandomly, 1000)
+        setInterval(showMole, 1000)
+        function moveMoleRandomly() {
+            x = Math.floor(Math.random() * 9) + 1;
+            if (x == 1) {
+                document.getElementById("mole").setAttribute("cx", 960);
+                document.getElementById("mole").setAttribute("cy", 500);
+            }
+            if (x == 2) {
+                document.getElementById("mole").setAttribute("cx", 1160);
+                document.getElementById("mole").setAttribute("cy", 500);
+            }
+            if (x == 3) {
+                document.getElementById("mole").setAttribute("cx", 1360);
+                document.getElementById("mole").setAttribute("cy", 500);
+            }
+            if (x == 4) {
+                document.getElementById("mole").setAttribute("cx", 960);
+                document.getElementById("mole").setAttribute("cy", 650);
+            }
+            if (x == 5) {
+                document.getElementById("mole").setAttribute("cx", 1160);
+                document.getElementById("mole").setAttribute("cy", 650);
+            }
+            if (x == 6) {
+                document.getElementById("mole").setAttribute("cx", 1360);
+                document.getElementById("mole").setAttribute("cy", 650);
+            }
+            if (x == 7) {
+                document.getElementById("mole").setAttribute("cx", 960);
+                document.getElementById("mole").setAttribute("cy", 350);
+            }
+            if (x == 8) {
+                document.getElementById("mole").setAttribute("cx", 1160);
+                document.getElementById("mole").setAttribute("cy", 350);
+            }
+            if (x == 9) {
+                document.getElementById("mole").setAttribute("cx", 1360);
+                document.getElementById("mole").setAttribute("cy", 350);
+            }
+        }
+        function whackMole() {
+            document.getElementById("mole").style.display = "none";
+            document.getElementById("score").innerText = score++;
+        }
+        function showMole() {
+            document.getElementById("mole").style.display = "block";
+        }
+    </script>
+</body>
+
+</html>
